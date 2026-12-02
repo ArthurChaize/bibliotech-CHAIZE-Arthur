@@ -3,7 +3,8 @@
 use App\Http\Controllers\AccueilController;
 use App\Http\Controllers\AuteurController;
 use App\Http\Controllers\CategorieController;
-use App\Http\Controllers\Gestion;
+use App\Http\Controllers\Gestion\CategorieController as GestionCategorieController;
+use App\Http\Controllers\Gestion\LivreController as GestionLivreController;
 use App\Http\Controllers\LivreController;
 use Illuminate\Support\Facades\Route;
 
@@ -38,5 +39,8 @@ Route::get('/demo/hello/{nom?}', function (string $nom = 'Étudiant') {
 })->name('demo.hello');
 
 Route::prefix('gestion')->name('gestion.')->group(function () {
-    Route::resource('livres', Gestion\LivreController::class);
+    Route::resource('livres', GestionLivreController::class);
+    Route::resource('categories', GestionCategorieController::class)
+        ->except('show')
+        ->parameters(['categories' => 'categorie']);
 });
