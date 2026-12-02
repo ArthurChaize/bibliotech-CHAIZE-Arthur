@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AccueilController;
+use App\Http\Controllers\CategorieController;
 use App\Http\Controllers\LivreController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,6 +24,8 @@ Route::view('/about', 'about')->name('about');
 
 // Catalogue public
 Route::get('/livres', [LivreController::class, 'index'])->name('livres.index');
+Route::get('/categories', [CategorieController::class, 'index'])->name('categories.index');
+Route::get('/nouveautes', [LivreController::class, 'nouveautes'])->name('livres.nouveautes');
 Route::get('/livre/{id}', [LivreController::class, 'show'])->whereNumber('id')->name('livres.show');
 Route::get('/recherche', [LivreController::class, 'search'])->name('livres.search');
 

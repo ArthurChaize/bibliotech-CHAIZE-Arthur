@@ -35,6 +35,15 @@ class PagesTest extends TestCase
         $this->get('/')->assertSee(route('contact'), false);
     }
 
+    public function test_une_page_introuvable_propose_un_lien_vers_le_catalogue(): void
+    {
+        $this->get('/page-introuvable')
+            ->assertNotFound()
+            ->assertSee('La page demandée est introuvable.')
+            ->assertSee(route('livres.index'), false)
+            ->assertSee('Accéder au catalogue');
+    }
+
     // ── Mission 1.3 🟡 — Liste des catégories ─────────────────────
 
     public function test_m3_la_page_categories_liste_les_categories_actives(): void
@@ -46,6 +55,16 @@ class PagesTest extends TestCase
             ->assertOk()
             ->assertSee('Roman')
             ->assertDontSee('Archives');
+    }
+
+    public function test_m3_les_categories_sont_affichees_par_ordre_alphabetique(): void
+    {
+        Categorie::factory()->create(['nom' => 'Zoologie']);
+        Categorie::factory()->create(['nom' => 'Art']);
+        Categorie::factory()->create(['nom' => 'Roman']);
+
+        $this->get(route('categories.index'))
+            ->assertSeeInOrder(['Art', 'Roman', 'Zoologie']);
     }
 
     public function test_m3_chaque_categorie_affiche_son_nombre_de_livres(): void

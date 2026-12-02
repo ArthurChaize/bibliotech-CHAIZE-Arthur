@@ -42,7 +42,7 @@ class Categorie extends Model
      */
     public function scopeActives(Builder $query): Builder
     {
-        return $query->where('active', true);
+        return $query->where('active', true)->orderBy('nom');
     }
 
     /**

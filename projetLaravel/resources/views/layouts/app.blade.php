@@ -30,6 +30,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
         <div class="container">
             <a class="navbar-brand" href="{{ route('home') }}">
+            <li class="nav-item">
                 <i class="fas fa-book-open me-2"></i>BiblioTech
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
@@ -47,6 +48,11 @@
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('livres.*') ? 'active' : '' }}" href="{{ route('livres.index') }}">
                             <i class="fas fa-book"></i> Catalogue
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('livres.nouveautes') ? 'active' : '' }}" href="{{ route('livres.nouveautes') }}">
+                            <i class="fas fa-star"></i> Nouveautés
                         </a>
                     </li>
                     <li class="nav-item">
