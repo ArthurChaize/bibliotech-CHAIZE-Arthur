@@ -8,7 +8,7 @@ class DatabaseSeeder extends Seeder
 {
     /**
      * php artisan db:seed  (ou  php artisan migrate:fresh --seed)
-     * L'ordre compte : les livres ont besoin des catégories.
+     * L'ordre compte : les livres ont besoin des catégories et des auteurs.
      */
     public function run(): void
     {
