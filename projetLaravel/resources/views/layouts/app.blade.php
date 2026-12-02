@@ -60,6 +60,15 @@
                             <i class="fas fa-info-circle"></i> À propos
                         </a>
                     </li>
+                    @auth
+                        @if (in_array(auth()->user()->role, ['bibliothecaire', 'admin'], true))
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('gestion.*') ? 'active' : '' }}" href="{{ route('gestion.livres.index') }}">
+                                    <i class="fas fa-gear"></i> Gestion
+                                </a>
+                            </li>
+                        @endif
+                    @endauth
                 </ul>
 
                 <form class="d-flex" action="{{ route('livres.search') }}" method="GET" role="search">
@@ -69,6 +78,19 @@
                         <i class="fas fa-search"></i>
                     </button>
                 </form>
+
+                <div class="d-flex align-items-center gap-2 ms-lg-3 mt-3 mt-lg-0">
+                    @guest
+                        <a href="{{ route('login') }}" class="btn btn-outline-light">Connexion</a>
+                        <a href="{{ route('register') }}" class="btn btn-light">Inscription</a>
+                    @else
+                        <span class="text-white">{{ auth()->user()->name }}</span>
+                        <form action="{{ route('logout') }}" method="POST">
+                            @csrf
+                            <button type="submit" class="btn btn-outline-light">Déconnexion</button>
+                        </form>
+                    @endguest
+                </div>
             </div>
         </div>
     </nav>
