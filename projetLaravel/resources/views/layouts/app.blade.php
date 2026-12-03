@@ -61,6 +61,11 @@
                         </a>
                     </li>
                     @auth
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('emprunts.mes') ? 'active' : '' }}" href="{{ route('emprunts.mes') }}">
+                                <i class="fas fa-book-reader"></i> Mes emprunts
+                            </a>
+                        </li>
                         @if (in_array(auth()->user()->role, ['bibliothecaire', 'admin'], true))
                             <li class="nav-item">
                                 <a class="nav-link {{ request()->routeIs('gestion.*') ? 'active' : '' }}" href="{{ route('gestion.livres.index') }}">

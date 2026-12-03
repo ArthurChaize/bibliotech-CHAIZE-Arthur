@@ -160,4 +160,21 @@ class EmpruntsTest extends TestCase
             ->post(route('gestion.emprunts.retour', Emprunt::first()))
             ->assertForbidden();
     }
+
+    public function test_un_adherent_connecte_voit_le_lien_mes_emprunts_dans_le_menu(): void
+    {
+        $this->actingAs($this->adherent())
+            ->get('/')
+            ->assertOk()
+            ->assertSee('Mes emprunts')
+            ->assertSee(route('emprunts.mes'), false);
+    }
+
+    public function test_un_visiteur_ne_voit_pas_le_lien_mes_emprunts_dans_le_menu(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertDontSee('Mes emprunts')
+            ->assertDontSee(route('emprunts.mes'), false);
+    }
 }
