@@ -21,7 +21,7 @@ class CategorieController extends Controller
 
     public function create(): View
     {
-        return view('gestion.categories.create', ['categorie' => new Categorie()]);
+        return view('gestion.categories.create', ['categorie' => new Categorie]);
     }
 
     public function store(Request $request): RedirectResponse
