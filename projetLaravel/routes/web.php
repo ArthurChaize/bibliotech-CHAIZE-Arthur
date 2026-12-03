@@ -5,6 +5,7 @@ use App\Http\Controllers\AuteurController;
 use App\Http\Controllers\Auth\ConnexionController;
 use App\Http\Controllers\Auth\InscriptionController;
 use App\Http\Controllers\CategorieController;
+use App\Http\Controllers\EmpruntController;
 use App\Http\Controllers\Gestion\CategorieController as GestionCategorieController;
 use App\Http\Controllers\Gestion\LivreController as GestionLivreController;
 use App\Http\Controllers\LivreController;
@@ -41,6 +42,10 @@ Route::get('/auteurs/{auteur}', [AuteurController::class, 'show'])->name('auteur
 Route::get('/nouveautes', [LivreController::class, 'nouveautes'])->name('livres.nouveautes');
 Route::get('/livre/{id}', [LivreController::class, 'show'])->whereNumber('id')->name('livres.show');
 Route::get('/recherche', [LivreController::class, 'search'])->name('livres.search');
+Route::post('/livres/{livre}/emprunter', [EmpruntController::class, 'store'])
+    ->middleware('auth')->name('livres.emprunter');
+Route::get('/mes-emprunts', [EmpruntController::class, 'mes'])
+    ->middleware('auth')->name('emprunts.mes');
 
 // Démonstration : paramètre optionnel dans l'URL (séance 1)
 Route::get('/demo/hello/{nom?}', function (string $nom = 'Étudiant') {
@@ -48,6 +53,8 @@ Route::get('/demo/hello/{nom?}', function (string $nom = 'Étudiant') {
 })->name('demo.hello');
 
 Route::prefix('gestion')->name('gestion.')->middleware(['auth', 'role:bibliothecaire,admin'])->group(function () {
+    Route::get('/emprunts/retards', [EmpruntController::class, 'retards'])->name('emprunts.retards');
+    Route::post('/emprunts/{emprunt}/retour', [EmpruntController::class, 'retour'])->name('emprunts.retour');
     Route::resource('livres', GestionLivreController::class);
     Route::resource('categories', GestionCategorieController::class)
         ->except('show')

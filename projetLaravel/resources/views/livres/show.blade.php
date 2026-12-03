@@ -29,6 +29,17 @@
                 </div>
 
                 <div class="card-body">
+                    @if ($livre->disponible)
+                        @auth
+                            <form action="{{ route('livres.emprunter', $livre) }}" method="POST" class="mb-4">
+                                @csrf
+                                <button type="submit" class="btn btn-primary">Emprunter</button>
+                            </form>
+                        @else
+                            <p class="mb-4"><a href="{{ route('login') }}">Connectez-vous pour emprunter</a></p>
+                        @endauth
+                    @endif
+
                     <dl class="row">
                         <dt class="col-sm-3"><i class="fas fa-user"></i> Auteur</dt>
                         <dd class="col-sm-9">
