@@ -15,3 +15,4 @@ class CategorieController extends Controller
         return view('categories.index', compact('categories'));
     }
 }
+

@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Middleware\VerifierRole;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -15,7 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'role' => VerifierRole::class,
+            'role' => \App\Http\Middleware\VerifierRole::class,
         ]);
 
         // Codespaces (et la plupart des hébergeurs) placent un proxy HTTPS devant Apache.

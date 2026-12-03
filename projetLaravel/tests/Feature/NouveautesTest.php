@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\Categorie;
 use App\Models\Livre;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -13,7 +12,7 @@ class NouveautesTest extends TestCase
 
     public function test_la_vitrine_affiche_seulement_six_livres_disponibles_recents(): void
     {
-        $categorie = Categorie::factory()->create(['nom' => 'Roman']);
+        $categorie = \App\Models\Categorie::factory()->create(['nom' => 'Roman']);
 
         for ($i = 1; $i <= 7; $i++) {
             Livre::factory()->create([
